@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm ls:*)",
+      "Bash(pnpm typecheck:*)",
+      "Bash(npx tsx:*)",
+      "Bash(printf '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{},\"clientInfo\":{\"name\":\"test\",\"version\":\"1.0\"}}}\\\\n{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}\\\\n{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}\\\\n{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"ping\",\"arguments\":{}}}\\\\n')",
+      "Bash(pnpm build:*)",
+      "mcp__documind__ping",
+      "Bash(wsl -e bash -c \"psql postgresql://postgres:postgres@localhost:5432/postgres -c 'SELECT version\\(\\);'\")",
+      "Bash(wsl -l -v)",
+      "Bash(wsl -d Ubuntu -- bash -c \"psql postgresql://postgres:postgres@localhost:5432/postgres -c 'SELECT version\\(\\);'\")",
+      "Bash(wsl -d Ubuntu -- bash -c \"sudo service postgresql start\")",
+      "Bash(wsl -d Ubuntu -- bash -c \"psql -U postgres -c 'SELECT 1;'\")",
+      "Bash(wsl -d Ubuntu -- bash -c \"psql -U postgres -p 5433 -c 'SELECT 1;'\")",
+      "Bash(psql \"postgresql://readytech:development@172.20.9.152:5433/research_insight\" -c \"SELECT 1;\")",
+      "Bash(wsl -d Ubuntu -- bash -c \"psql 'postgresql://readytech:development@172.20.9.152:5433/research_insight' -c 'SELECT 1;'\")",
+      "Bash(wsl -d Ubuntu -- bash -c \"psql 'postgresql://readytech:development@172.20.9.152:5433/research_insight' -c \\\\\"SELECT extname FROM pg_extension WHERE extname = 'vector';\\\\\"\")",
+      "Bash(pnpm db:generate)",
+      "Bash(wsl -d Ubuntu -- bash -c \"psql 'postgresql://readytech:development@172.20.9.152:5433/research_insight' -c 'DROP TABLE chunks CASCADE; DROP TABLE sources CASCADE;'\")",
+      "Bash(pnpm add:*)",
+      "Bash(pnpm remove:*)",
+      "Bash(pnpm approve-builds:*)",
+      "Bash(wsl -d Ubuntu -- bash -c \"psql 'postgresql://readytech:development@172.20.9.152:5433/research_insight' -c \\\\\"SELECT s.name, s.type, COUNT\\(c.id\\) as chunks FROM documind_sources s LEFT JOIN documind_chunks c ON c.source_id = s.id GROUP BY s.id;\\\\\"\")",
+      "Bash(wsl -d Ubuntu -- bash -c \"psql 'postgresql://readytech:development@172.20.9.152:5433/research_insight' -c \\\\\"SELECT s.name, s.type, COUNT\\(c.id\\) as chunks, SUM\\(LENGTH\\(c.content\\)\\) as total_chars, pg_size_pretty\\(SUM\\(LENGTH\\(c.content::text\\) + LENGTH\\(c.embedding::text\\)\\)::bigint\\) as approx_db_size FROM documind_sources s LEFT JOIN documind_chunks c ON c.source_id = s.id GROUP BY s.id;\\\\\"\")",
+      "Read(//c/Users/MukulVarshney/Downloads/**)",
+      "Bash(wsl -d Ubuntu -- bash -c \"psql 'postgresql://readytech:development@172.20.9.152:5433/research_insight' -c \\\\\"SELECT name, file_hash, file_size FROM documind_sources;\\\\\"\")",
+      "Bash(wsl -d Ubuntu -- bash -c \"psql 'postgresql://readytech:development@172.20.9.152:5433/research_insight' -c \\\\\"DELETE FROM documind_sources;\\\\\"\")",
+      "Bash(ls c:/m/personalGit/documind-mcp/node_modules/tree-sitter-wasms/*.wasm)",
+      "mcp__documind__semantic_search",
+      "mcp__documind__ask_question",
+      "mcp__documind__list_sources",
+      "Bash(wsl -d Ubuntu -- bash -c \"psql 'postgresql://readytech:development@172.20.9.152:5433/research_insight' -c \\\\\"SELECT id, name FROM documind_sources LIMIT 1;\\\\\"\")",
+      "mcp__documind__get_summary",
+      "Bash(git config:*)"
+    ]
+  }
+}
