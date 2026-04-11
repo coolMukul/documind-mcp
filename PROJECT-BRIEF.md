@@ -1,5 +1,7 @@
 # DocuMind — Intelligent Document & Code RAG MCP Server
 
+> Turn your docs and code into a private, searchable knowledge base for any AI assistant.
+
 ## What is this?
 
 An MCP server that turns any document collection or codebase into a searchable, queryable knowledge base — accessible from Claude Desktop, Claude Code, Cursor, or any MCP-compatible AI client.
@@ -16,6 +18,17 @@ AI assistants are powerful but lack context about YOUR specific documents and co
 - Point it at a repo + its docs, ask: "How does the authentication flow work? Show me the relevant code and documentation."
 - Ingest company PDFs, ask: "What's our policy on remote work?" — via Claude Desktop
 - Ingest a new codebase you're onboarding to, ask: "Where is the database connection configured and what ORM is used?"
+
+## What You'll Learn
+
+By building or exploring this project, you'll get hands-on experience with:
+
+- **MCP Protocol** — How to build a server that any AI client can connect to
+- **RAG Architecture** — The full pipeline: chunking, embedding, storing, retrieving
+- **Vector Databases** — Using pgvector with PostgreSQL for similarity search
+- **Local Embeddings** — Running ML models on your machine with zero API cost
+- **AST Parsing** — Using tree-sitter to intelligently chunk code by structure (functions, classes), not arbitrary character limits
+- **TypeScript** — Building production-quality developer tooling
 
 ## MCP Tools Exposed
 
@@ -50,9 +63,3 @@ AI assistants are powerful but lack context about YOUR specific documents and co
 2. **Works with any MCP client** — Not locked to Claude
 3. **Local-first** — Your documents never leave your machine
 4. **Smart chunking** — Code is chunked by AST nodes (functions, classes), not arbitrary character limits
-
-## Portfolio Value
-
-- Demonstrates: MCP protocol, RAG architecture, embeddings, vector databases, TypeScript, developer tooling
-- Differentiator: Handles both documents AND code (most MCP servers do one or the other)
-- Practical: Interviewers can clone it and try it themselves in 5 minutes
