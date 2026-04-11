@@ -1,8 +1,8 @@
 # DocuMind MCP Server
 
-An MCP (Model Context Protocol) server that ingests documents and codebases into a local vector store and exposes intelligent RAG retrieval tools to any MCP-compatible AI client.
+An MCP (Model Context Protocol) server that ingests documents and codebases into a local vector store and exposes intelligent RAG retrieval tools to any MCP-compatible AI client(Claude Desktop, Claude Code, VS Code Copilot, Cursor, etc.).
 
-**Zero API cost** — all embeddings run locally on CPU. No LLM calls in the server.
+**Zero API cost** — all embeddings run locally on CPU; the server never calls an LLM. MCP clients supply the LLMs (e.g., Claude, Copilot), so there are no third-party LLM API costs for the server itself.
 
 ## Features
 
@@ -12,6 +12,22 @@ An MCP (Model Context Protocol) server that ingests documents and codebases into
 - **Smart question answering** — retrieves and formats relevant context for the LLM client
 - **Duplicate detection** — SHA-256 hash prevents re-ingesting the same document
 - **Works with any MCP client** — Claude Desktop, Claude Code, Cursor, VS Code Copilot, Windsurf, etc.
+
+Key decisions
+-------------
+- Language: TypeScript (strict)
+- MCP SDK: `@modelcontextprotocol/sdk`
+- Embeddings: computed locally on CPU using `@xenova/transformers` (example model: `all-MiniLM-L6-v2`) — no external embedding APIs
+- Vector store: `pgvector` on PostgreSQL
+- PDF parsing: `pdf-parse` or `unpdf` (local, no API)
+- Code parsing: `tree-sitter` (AST-aware chunking)
+- LLMs: None on the server — clients provide LLMs (Claude Desktop, Claude Code, Copilot, etc.)
+- Package manager: pnpm
+- Validation: Zod
+
+Why "Zero API cost"?
+--------------------
+DocuMind itself performs no paid LLM calls and does not call external embedding services. Embeddings are computed entirely locally on CPU using open-source transformer models (via `@xenova/transformers`), and the server exposes retrieval tools for MCP clients. Any LLM usage and associated costs are incurred by the client (e.g., Claude Desktop or another MCP-capable model provider), not DocuMind.
 
 ## Architecture
 
